@@ -1,0 +1,103 @@
+﻿BÀI TẬP TRẮC NGHIỆM MỖI NGÀY - BẢN WEB
+======================================
+Chạy trên iPhone, Android và máy tính. Có đủ chức năng như phần mềm trên máy tính.
+Dữ liệu lưu ngay trong trình duyệt của từng thiết bị, dùng được cả khi không có mạng
+(sau lần mở đầu tiên có mạng).
+
+NỘI DUNG THƯ MỤC (giữ nguyên cả 5 file, đừng đổi tên)
+  index.html            Toàn bộ ứng dụng
+  manifest.webmanifest  Cho phép "Thêm vào Màn hình chính"
+  sw.js                 Cho phép dùng khi không có mạng
+  icon-192.png, icon-512.png   Biểu tượng ứng dụng
+
+----------------------------------------------------------------------
+CÁCH DÙNG TRÊN ĐIỆN THOẠI
+----------------------------------------------------------------------
+Trang chủ
+  - "Bài hôm nay": câu thêm từ hôm trước chưa làm + câu làm sai gần nhất.
+  - ➕ Mục | 📋 Dán văn bản | 📥 Nhập gói | 📤 Xuất gói.
+  - Mỗi mục có: Mở, Đổi tên, Xóa.
+Trong một mục (hai tab: Trắc nghiệm / Phát âm)
+  - Nút tròn ＋ ở góc phải dưới: thêm câu, dán văn bản (tab Trắc nghiệm) hoặc thêm từ / câu (tab Phát âm).
+  - Nút ⋯ ở góc phải trên: Chọn nhiều (để xóa hàng loạt), Xuất mục này, Đổi tên mục, Xóa lịch sử.
+  - Màu: đỏ = sai, vàng = lúc đúng lúc sai, xanh = đúng, trắng = chưa làm. Có điểm cao nhất của mục.
+  - Làm bài: chấm điểm khi bấm "Hoàn thành" hoặc tự chấm khi làm hết các câu (thang 100).
+Dán văn bản
+  - Viết mỗi câu cách nhau một dòng trống: dòng đầu là câu hỏi, rồi 4 dòng A. B. C. D.
+  - Đáp án đúng: đặt dấu * trước đáp án (vd *B. Thông dịch) hoặc thêm dòng "Đáp án: B".
+  - Chọn mục bằng dòng "# Tên mục" hoặc ở ô "Thêm vào mục".
+  - Bấm "Xem trước", chạm vào câu (chọn được nhiều câu), rồi bấm 🖼 / 🔊 / 🎬 để gắn ảnh,
+    âm thanh, video cho từng câu. Chọn 1 file = gắn cho mọi câu đang chọn; chọn nhiều file
+    (đúng bằng số câu đang chọn) = gắn lần lượt theo thứ tự tên file (1, 2, ..., 10).
+  - Bản web không dùng được dòng "Ảnh: đường_dẫn" như trên máy tính (điện thoại không có đường
+    dẫn file); hãy gắn file bằng nút như trên.
+Luyện phát âm
+  - Thêm từ / câu (mỗi dòng là một mục), chọn ngôn ngữ, có thể gắn file nghe mẫu.
+  - Bấm 🎤 Luyện, bấm micro, đọc to và rõ. Máy chỉ ra từ nào đọc đúng / gần đúng / sai / bị sót.
+  - Chỉ phát hiện lỗi ở mức TỪ, chưa chỉ ra được âm cụ thể.
+
+----------------------------------------------------------------------
+NHẬN DẠNG GIỌNG NÓI (phần phát âm) CHẠY Ở ĐÂU?
+----------------------------------------------------------------------
+Bản web dùng chức năng nhận dạng giọng nói CÓ SẴN của trình duyệt, cần Internet và quyền micro.
+  - Chrome, Edge (máy tính, Android): chạy tốt.
+  - iPhone / iPad: chỉ chạy trong SAFARI (Chrome, Edge trên iPhone không chạy được).
+    Cần bật Đọc chính tả: Cài đặt > Cài đặt chung > Bàn phím > Đọc chính tả.
+    Khi mở từ biểu tượng ở Màn hình chính, chức năng này có thể không hoạt động tùy phiên bản iOS.
+    Nếu gặp tình trạng đó, hãy mở trang bằng Safari để luyện phát âm
+    (dữ liệu ở Safari và ở ứng dụng Màn hình chính nằm riêng: nhập gói vào nơi bạn dùng).
+  - Firefox: chưa hỗ trợ.
+Phần trắc nghiệm và mọi chức năng khác không phụ thuộc vào điều này.
+
+----------------------------------------------------------------------
+BƯỚC 1: ĐƯA BẢN WEB LÊN MẠNG (làm một lần)
+----------------------------------------------------------------------
+iPhone không mở được trang web trực tiếp từ file trên máy, nên cần một đường link https.
+CÁCH A - Netlify Drop (nhanh nhất, khoảng 2 phút)
+  1. Giải nén thư mục BaiTapTracNghiem_Web ra máy tính.
+  2. Vào https://app.netlify.com/drop rồi kéo THƯ MỤC đó vào ô trên trang.
+  3. Nhận link dạng  https://tên-ngẫu-nhiên.netlify.app
+  4. QUAN TRỌNG: bấm "Claim" (đăng ký / đăng nhập tài khoản miễn phí) để giữ trang lâu dài.
+     Nếu không claim, trang sẽ tự bị xóa sau khoảng 1 giờ.
+  5. Khi có bản mới: kéo thư mục mới vào mục Deploys của trang đó. Dữ liệu trên điện thoại
+     vẫn còn vì nó nằm trong trình duyệt, không nằm trên Netlify.
+  Lưu ý: gói miễn phí có hạn mức hằng tháng (mỗi lần đưa bản mới lên tốn một phần hạn mức).
+CÁCH B - GitHub Pages (miễn phí, lâu dài)
+  1. Tạo tài khoản GitHub, tạo repository mới (Public).
+  2. Upload 5 file trong thư mục này lên repository.
+  3. Vào Settings > Pages, chọn nhánh main, thư mục "/ (root)", bấm Save.
+  4. Chờ 1-2 phút, link có dạng  https://tên-bạn.github.io/tên-repository/
+
+BƯỚC 2: CÀI LÊN IPHONE
+  1. Mở link bằng SAFARI.  2. Nút Chia sẻ > "Thêm vào MH chính" > Thêm.
+  3. Mở ứng dụng bằng biểu tượng trên Màn hình chính và NHẬP DỮ LIỆU Ở ĐÓ.
+  Lý do: Safari có thể tự xóa dữ liệu trang web nếu 7 ngày không dùng; ứng dụng đã thêm vào Màn
+  hình chính được miễn quy tắc này. Dù vậy vẫn nên "Xuất gói" sao lưu thỉnh thoảng.
+Android: Chrome > menu 3 chấm > "Cài đặt ứng dụng". Máy tính: Chrome / Edge > biểu tượng cài đặt ở thanh địa chỉ.
+
+----------------------------------------------------------------------
+CHUYỂN DỮ LIỆU GIỮA MÁY TÍNH VÀ WEB
+----------------------------------------------------------------------
+  Máy tính -> web: phần mềm máy tính bấm "Xuất gói" (lưu .zip), gửi file sang điện thoại
+  (AirDrop, iCloud Drive, Zalo, email...) và lưu vào app "Tệp". Trong web bấm "Nhập gói", chọn file.
+  (Đừng bấm vào file .zip trong Tệp để giải nén; hãy chọn nguyên file trong hộp thoại Nhập gói.)
+  Web -> máy tính: trong web "Xuất gói" > (iPhone) "Lưu / chia sẻ" > "Lưu vào Tệp" hoặc AirDrop,
+  rồi trên máy tính bấm "Nhập gói".
+  Gói chứa câu hỏi, ảnh, âm thanh, video, ngày thêm và cả các mục luyện phát âm (kèm file mẫu).
+  KÈM TIẾN ĐỘ HỌC: khi xuất, hộp thoại có ô "Kèm lịch sử làm bài" (mặc định bật). Gói sẽ lưu:
+    - từng câu là Sai (đỏ), Lúc đúng lúc sai (vàng) hay Đúng (xanh), cùng số lần đúng / sai;
+    - điểm cao nhất của từng mục;
+    - toàn bộ các lần làm bài và các lần luyện phát âm.
+  Nhập gói vào máy khác (web hoặc phần mềm máy tính) thì màu từng câu và điểm cao nhất hiện lại y như cũ,
+  và "Làm lại câu sai" cũng giữ đúng các câu đang sai. Bỏ tick ô này nếu chỉ muốn chuyển câu hỏi.
+  Nhập lại cùng một gói nhiều lần không bị trùng câu và không nhân đôi lịch sử.
+  Nếu máy nhận đã có sẵn lịch sử riêng thì lịch sử trong gói được GỘP thêm vào, không xóa cái cũ.
+
+LƯU Ý CHUNG
+  - Dữ liệu nằm trong trình duyệt: xóa dữ liệu trình duyệt hoặc gỡ ứng dụng sẽ mất dữ liệu. Hãy xuất gói sao lưu.
+  - Định dạng phát được trên iPhone: ảnh png/jpg/gif/webp, âm thanh mp3/m4a/wav, video mp4/mov.
+    mkv, avi, wmv không phát được trên trình duyệt.
+  - Thử nhanh trong mạng WiFi nhà (không cần đăng ký): mở Terminal trong thư mục này, chạy
+        python -m http.server 8000
+    rồi trên điện thoại (cùng WiFi) mở http://địa-chỉ-IP-máy-tính:8000. Chỉ để thử, không dùng offline
+    và micro/nhận dạng giọng nói thường không hoạt động trên địa chỉ không có https.
